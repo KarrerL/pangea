@@ -741,3 +741,15 @@ html.lenis, html.lenis body { height: auto; }
 .insecable { white-space: nowrap; }
 .lieu-bloc-texte { text-wrap: balance; }
 @media (max-width: 30rem) { .lieu-bloc-point { display: none; } .lieu-bloc-statut { flex-direction: column; } }
+
+/* ---------- Faire un don ---------- */
+.don { max-width: 46rem; margin: clamp(3.5rem, 8vw, 5.5rem) auto 0; scroll-margin-top: 6rem; }
+.don-moyens { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1px; background: var(--creme-trait); border: 1px solid var(--creme-trait); }
+.don-moyen { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 2.2rem 1.6rem; background: var(--nuit); text-align: center; }
+.don-moyen h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 1.9rem); letter-spacing: 0.04em; }
+.don-moyen p { color: var(--creme-doux); font-size: 0.9rem; max-width: 18rem; }
+.don-moyen .bouton { margin-top: auto; }
+.don-iban { display: flex; flex-direction: column; gap: 0.35rem; }
+.don-iban span { color: var(--or); font-size: 0.62rem; }
+.don-iban code { font-family: var(--sans); color: var(--creme); font-size: 0.95rem; letter-spacing: 0.06em; }
+.don-note { margin: 1.6rem auto 0; max-width: 36rem; text-align: center; font-size: 0.9rem; color: var(--creme-doux); }

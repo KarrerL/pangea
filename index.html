@@ -7,7 +7,7 @@
 <meta name="description" content="PANGEA, dîner du monde le jeudi 28 janvier 2027 au restaurant Villa Medusa, à Saint-Laurent-du-Var : des saveurs, des plats et des pays peu connus.">
 <link rel="icon" href="assets/img/logo/pangea-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/premium.css">
+<link rel="stylesheet" href="assets/css/premium.css?v=20261207">
 <script>
   document.documentElement.classList.add("js");
   try { if (!sessionStorage.getItem("pangea-intro")) document.documentElement.classList.add("avec-intro"); } catch (e) {}
@@ -258,7 +258,7 @@
       <dl>
         <div><dt>Bénévoles</dt><dd>Tous les membres agissent bénévolement.</dd></div>
         <div><dt>Comptes votés</dt><dd>Les comptes sont votés en assemblée générale.</dd></div>
-        <div><dt>Dons tracés</dt><dd>Les dons sont versés uniquement sur le compte bancaire de l’association.</dd></div>
+        <div><dt>Dons tracés</dt><dd>Les dons sont reçus uniquement sur la cagnotte Leetchi ou sur le compte bancaire de l’association.</dd></div>
         <div><dt>Dépenses justifiées</dt><dd>Chaque dépense est justifiée.</dd></div>
         <div><dt>Partenaires respectés</dt><dd>Aucun partenaire n’est cité sans son accord écrit.</dd></div>
       </dl>
@@ -395,12 +395,29 @@
 <section class="soutenir" id="soutenir" aria-labelledby="titre-soutenir">
   <h2 id="titre-soutenir" class="titre-section" data-lettres>Prendre part au dîner</h2>
   <div class="soutenir-liste">
-    <a class="ligne-lien" href="mailto:pangea.univ@gmail.com"><span>Devenir partenaire</span><small>Entreprises, associations, professionnels</small></a>
-    <a class="ligne-lien" href="mailto:pangea.univ@gmail.com"><span>Faire un don</span><small>Dons des particuliers limités à 20&nbsp;€ par personne</small></a>
+    <a class="ligne-lien" href="mailto:pangea.univ@gmail.com"><span>Devenir partenaire</span><small>Entreprises, associations, professionnels, dons au-delà de 20&nbsp;€</small></a>
+    <a class="ligne-lien" href="#don"><span>Faire un don</span><small>Sur Leetchi ou par virement, jusqu’à 20&nbsp;€ par personne</small></a>
     <a class="ligne-lien" href="mailto:pangea.univ@gmail.com"><span>Rejoindre l’équipe du soir</span><small>Accueil, décoration, rangement</small></a>
     <a class="ligne-lien" href="boutique.html"><span>La boutique</span><small>World Dinner Club, précommandes bientôt ouvertes</small></a>
   </div>
-  <p class="section-note">Les dons sont versés uniquement sur le compte bancaire de l’association, qui remet une attestation de don aux entreprises. L’association ne délivre pas de reçu fiscal.</p>
+    <div class="don" id="don">
+    <p class="surtitre petites-capitales">Faire un don</p>
+    <div class="don-moyens">
+      <div class="don-moyen">
+        <h3>En ligne</h3>
+        <p>Sur la cagnotte Leetchi de l’association.</p>
+        <a class="bouton bouton--plein" href="https://www.leetchi.org/project/pangea" rel="noopener" target="_blank">Donner sur Leetchi</a>
+      </div>
+      <div class="don-moyen">
+        <h3>Par virement</h3>
+        <p>Sur le compte bancaire de l’association PANGEA, avec votre nom dans le libellé.</p>
+        <p class="don-iban"><span class="petites-capitales">IBAN</span> <code>FR76&nbsp;1027&nbsp;8091&nbsp;1700&nbsp;0203&nbsp;0450&nbsp;155</code></p>
+        <button class="bouton" type="button" data-copier="FR7610278091170002030450155">Copier l’IBAN</button>
+      </div>
+    </div>
+    <p class="don-note">Jusqu’à 20&nbsp;€ par personne. Au-delà, votre soutien devient un partenariat&nbsp;: <a class="lien-or" href="mailto:pangea.univ@gmail.com">écrivez-nous</a>. Sur demande, nous vous remettons un reçu fiscal et une attestation de don.</p>
+  </div>
+  <p class="section-note">Les dons sont reçus uniquement sur la cagnotte Leetchi ou sur le compte bancaire de l’association, jamais auprès d’un membre. Ils sont faits sans contrepartie et ne sont pas remboursables (<a class="lien-or" href="conditions.html#dons">conditions des dons</a>).</p>
 </section>
 
 </main>
@@ -476,6 +493,6 @@
 <script src="assets/js/vendor/gsap.min.js"></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/js/vendor/lenis.min.js"></script>
-<script src="assets/js/premium.js"></script>
+<script src="assets/js/premium.js?v=20261207"></script>
 </body>
 </html>

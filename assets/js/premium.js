@@ -352,3 +352,13 @@
 
   addEventListener("load", () => ST.refresh());
 })();
+
+/* Copier l'IBAN */
+document.querySelectorAll("[data-copier]").forEach((b) => {
+  b.addEventListener("click", async () => {
+    const texte = b.textContent;
+    try { await navigator.clipboard.writeText(b.dataset.copier); b.textContent = "IBAN copié"; }
+    catch (e) { b.textContent = b.dataset.copier; }
+    setTimeout(() => { b.textContent = texte; }, 2500);
+  });
+});
