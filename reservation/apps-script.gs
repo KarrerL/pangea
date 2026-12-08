@@ -38,7 +38,7 @@ const INFOS = {
   adresse: '260 chemin de la Tour Carrée, 06700 Saint-Laurent-du-Var',
   prix: '',                                   // ex. '25 € par personne, boissons comprises'
   paiement: '',                               // ex. 'Sur place, en espèces ou par carte'
-  site: '',                                   // ex. 'https://www.pangea.fr' : ajoute un lien vers la carte du dîner
+  site: 'https://pangea.website',            // ajoute un lien vers la carte du dîner (laisser '' pour le retirer)
   instagram: 'pangeaoff',
 };
 
