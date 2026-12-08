@@ -429,7 +429,7 @@
     <button class="reservation-fermer" type="button" data-fermer aria-label="Fermer">×</button>
     <p class="surtitre petites-capitales">Le dîner du monde · Jeudi 28 janvier 2027</p>
     <h2 id="titre-reservation" class="reservation-titre">Réserver une table</h2>
-    <p class="reservation-chapo">Votre demande est enregistrée sous réserve de places disponibles. L’équipe vous confirme ensuite votre table.</p>
+    <p class="reservation-chapo">Votre demande est enregistrée sous réserve de places disponibles. Indiquez l’heure d’arrivée qui vous arrange&nbsp;: l’équipe vous confirme ensuite votre table et votre heure, en étalant les arrivées pour que chaque table soit bien servie.</p>
     <p class="reservation-places" hidden><span></span> couverts encore disponibles</p>
     <div class="reservation-grille">
       <label class="champ"><span>Prénom</span><input name="prenom" autocomplete="given-name" required></label>
@@ -451,6 +451,18 @@
           <option>Famille ou ami</option>
           <option>Partenaire</option>
           <option>Autre</option>
+        </select>
+      </label>
+      <label class="champ champ--large"><span>Heure d’arrivée souhaitée <small>(confirmée par e-mail)</small></span>
+        <select name="heure">
+          <option value="">Pas de préférence</option>
+          <option>19 h 30</option>
+          <option>19 h 45</option>
+          <option>20 h 00</option>
+          <option>20 h 15</option>
+          <option>20 h 30</option>
+          <option>20 h 45</option>
+          <option>21 h 00</option>
         </select>
       </label>
       <label class="champ-piege" aria-hidden="true">Site web<input name="site" tabindex="-1" autocomplete="off"></label>

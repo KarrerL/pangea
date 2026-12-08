@@ -6,7 +6,8 @@
  * Chaque demande envoyée depuis le site devient une ligne de la feuille « Réservations ».
  * Tant qu'il reste des couverts, la demande est « Reçue » ; au-delà, elle passe en « Liste d'attente ».
  * Dans le tableur :
- *   - choisissez l'heure d'arrivée dans la colonne « Heure d'arrivée » (menu déroulant) ;
+ *   - l'heure souhaitée par le visiteur sur le site est notée dans « Heure souhaitée » et pré-remplie dans
+ *     « Heure d'arrivée » : gardez-la ou changez-la (menu déroulant) pour étaler les arrivées ;
  *   - choisissez « Confirmée » dans la colonne Statut : dès que la ligne a un statut confirmé ET une heure,
  *     le visiteur reçoit l'e-mail de confirmation avec les informations pratiques ;
  *   - si vous changez l'heure d'une table déjà confirmée, le visiteur reçoit un e-mail de mise à jour ;
@@ -24,10 +25,10 @@ const COUVERTS_MAX_PAR_DEMANDE = 10;
 const ENVOYER_ACCUSE = true;         // accusé de réception automatique au visiteur
 const PREVENIR_ASSO = true;          // e-mail à l'association à chaque nouvelle demande
 const FEUILLE = 'Réservations';
-const ENTETES = ['Date', 'Prénom', 'Nom', 'E-mail', 'Téléphone', 'Couverts', 'Profil', 'Remarque', 'Statut', 'E-mail de statut envoyé', 'Heure d’arrivée', 'Importance (interne)'];
+const ENTETES = ['Date', 'Prénom', 'Nom', 'E-mail', 'Téléphone', 'Couverts', 'Profil', 'Remarque', 'Statut', 'E-mail de statut envoyé', 'Heure d’arrivée', 'Importance (interne)', 'Heure souhaitée'];
 const STATUTS = ['Reçue', 'Confirmée', "Liste d'attente", 'Annulée'];
 const HEURES = ['19 h 30', '19 h 45', '20 h 00', '20 h 15', '20 h 30', '20 h 45', '21 h 00'];   // arrivées échelonnées, dîner à partir de 19 h 30
-const COL_STATUT = 9, COL_SUIVI = 10, COL_HEURE = 11, COL_IMPORTANCE = 12;
+const COL_STATUT = 9, COL_SUIVI = 10, COL_HEURE = 11, COL_IMPORTANCE = 12, COL_SOUHAIT = 13;
 // Pour l'équipe uniquement : n'apparaît dans aucun e-mail. La ligne se colore selon le niveau.
 const IMPORTANCES = ['★ Normale', '★★ Importante (professeur, partenaire…)', '★★★ Très importante (direction, invité d’honneur…)'];
 const COULEURS_IMPORTANCE = { [IMPORTANCES[1]]: '#fbe7c2', [IMPORTANCES[2]]: '#f4c7b0' };
@@ -225,24 +226,26 @@ function emailAnnulation_(prenom, couverts) {
   };
 }
 
-function emailReception_(prenom, nom, couverts, attente) {
+function emailReception_(prenom, nom, couverts, attente, souhait) {
   const contenu = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:26px 0 30px;border-collapse:collapse;border-top:1px solid ${C.filet};border-bottom:1px solid ${C.filet}">
 <tr><td style="padding:20px 0;text-align:center">${etiquette_('Votre demande')}
 <p style="margin:8px 0 0;font:17px/1.5 ${SERIF};color:${C.encre}">${esc_(couverts)} couvert${Number(couverts) > 1 ? 's' : ''}, au nom de ${esc_(prenom)} ${esc_(nom)}</p>
-<p style="margin:4px 0 0;font:15px/1.5 ${SERIF};color:${C.doux}">${INFOS.jour} ${INFOS.quantieme} ${INFOS.mois}, à partir de 19 h 30, à la Villa Medusa</p></td></tr></table>`;
+<p style="margin:4px 0 0;font:15px/1.5 ${SERIF};color:${C.doux}">${INFOS.jour} ${INFOS.quantieme} ${INFOS.mois}, à partir de 19 h 30, à la Villa Medusa</p>
+${souhait ? `<p style="margin:4px 0 0;font:15px/1.5 ${SERIF};color:${C.doux}">Heure souhaitée : ${esc_(souhait)}, confirmée avec votre table</p>` : ''}</td></tr></table>`;
+  const souhaitTexte = souhait ? `\nHeure souhaitée : ${souhait}, confirmée avec votre table` : '';
   return attente
     ? { subject: "Vous êtes sur liste d'attente - Le dîner du monde",
         html: gabarit_('Liste d’attente', 'toutes les tables sont réservées pour le moment. Votre demande est inscrite sur liste d’attente : nous vous écrivons dès qu’une place se libère.', contenu, prenom),
-        body: texteBrut_(prenom, ["Toutes les tables sont réservées pour le moment : votre demande est inscrite sur liste d'attente. Nous vous écrivons dès qu'une place se libère.", `Votre demande : ${couverts} couvert(s), au nom de ${prenom} ${nom}`]) }
+        body: texteBrut_(prenom, ["Toutes les tables sont réservées pour le moment : votre demande est inscrite sur liste d'attente. Nous vous écrivons dès qu'une place se libère.", `Votre demande : ${couverts} couvert(s), au nom de ${prenom} ${nom}${souhaitTexte}`]) }
     : { subject: 'Nous avons bien reçu votre demande - Le dîner du monde',
         html: gabarit_('Merci pour votre demande', 'nous avons bien reçu votre demande de table pour le dîner du monde. Nous revenons vers vous très vite pour la confirmer, avec votre heure d’arrivée et toutes les informations pratiques.', contenu, prenom),
-        body: texteBrut_(prenom, ['Nous avons bien reçu votre demande de table pour le dîner du monde. Nous revenons vers vous très vite pour la confirmer, avec votre heure d’arrivée et toutes les informations pratiques.', `Votre demande : ${couverts} couvert(s), au nom de ${prenom} ${nom}`]) };
+        body: texteBrut_(prenom, ['Nous avons bien reçu votre demande de table pour le dîner du monde. Nous revenons vers vous très vite pour la confirmer, avec votre heure d’arrivée et toutes les informations pratiques.', `Votre demande : ${couverts} couvert(s), au nom de ${prenom} ${nom}${souhaitTexte}`]) };
 }
 
 /* Envoie les cinq e-mails à vous-même, pour les relire avant les vrais envois. */
 function apercuEmails() {
   const moi = Session.getEffectiveUser().getEmail();
-  [emailReception_('Prénom', 'Nom', 2, false), emailReception_('Prénom', 'Nom', 2, true), emailConfirmation_('Prénom', 'Nom', 2, '19 h 30'),
+  [emailReception_('Prénom', 'Nom', 2, false, '20 h 00'), emailReception_('Prénom', 'Nom', 2, true, ''), emailConfirmation_('Prénom', 'Nom', 2, '19 h 30'),
    emailHoraire_('Prénom', 'Nom', 2, '20 h 15'), emailAnnulation_('Prénom', 2)]
     .forEach((m) => MailApp.sendEmail({ to: moi, name: 'PANGEA', subject: '[Aperçu] ' + m.subject, body: m.body, htmlBody: m.html }));
 }
@@ -265,20 +268,25 @@ function doPost(e) {
     const couverts = Math.min(COUVERTS_MAX_PAR_DEMANDE, Math.max(1, parseInt(p.couverts, 10) || 1));
     const restantes = CAPACITE - couvertsPris_();
     const statut = couverts <= restantes ? 'Reçue' : "Liste d'attente";
+    const souhait = HEURES.indexOf(String(p.heure || '')) !== -1 ? String(p.heure) : '';   // uniquement une heure de la liste
 
     const f = feuille_();
-    f.appendRow([new Date(), prenom, nom, email, "'" + tel.replace(/^'/, ''), couverts, nettoie_(p.profil), nettoie_(p.remarque, 500), statut, '', '', IMPORTANCES[0]]);
+    f.appendRow([new Date(), prenom, nom, email, "'" + tel.replace(/^'/, ''), couverts, nettoie_(p.profil), nettoie_(p.remarque, 500), statut, '', '', IMPORTANCES[0], '']);
+    if (souhait) {   // heure souhaitée : notée, et pré-remplie dans « Heure d'arrivée » (modifiable avant confirmation)
+      f.getRange(f.getLastRow(), COL_SOUHAIT).setNumberFormat('@').setValue(souhait);
+      f.getRange(f.getLastRow(), COL_HEURE).setNumberFormat('@').setValue(souhait);
+    }
     const l = f.getLastRow();
     f.getRange(l, COL_STATUT).setDataValidation(regle_(STATUTS));
     f.getRange(l, COL_HEURE).setNumberFormat('@').setDataValidation(regle_(HEURES));
     f.getRange(l, COL_IMPORTANCE).setDataValidation(regle_(IMPORTANCES));
 
     if (ENVOYER_ACCUSE) {
-      const m = emailReception_(prenom, nom, couverts, statut !== 'Reçue');
+      const m = emailReception_(prenom, nom, couverts, statut !== 'Reçue', souhait);
       MailApp.sendEmail({ to: email, name: 'PANGEA', subject: m.subject, body: m.body, htmlBody: m.html });
     }
     if (PREVENIR_ASSO) {
-      const resume = `${prenom} ${nom}\n${couverts} couvert(s)\nTéléphone : ${tel}\nE-mail : ${email}\nProfil : ${nettoie_(p.profil)}\nRemarque : ${nettoie_(p.remarque, 500) || 'aucune'}`;
+      const resume = `${prenom} ${nom}\n${couverts} couvert(s)\nTéléphone : ${tel}\nE-mail : ${email}\nProfil : ${nettoie_(p.profil)}\nHeure souhaitée : ${souhait || 'pas de préférence'}\nRemarque : ${nettoie_(p.remarque, 500) || 'aucune'}`;
       MailApp.sendEmail(Session.getEffectiveUser().getEmail(), `Nouvelle réservation (${statut}) : ${prenom} ${nom}, ${couverts} couvert(s)`, resume);
     }
     return json_({ ok: true, statut: statut, restantes: Math.max(0, restantes - (statut === 'Reçue' ? couverts : 0)) });
