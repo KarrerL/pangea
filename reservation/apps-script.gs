@@ -1,5 +1,5 @@
 /**
- * PANGEA · Réservations du dîner du monde
+ * PANGEA - Réservations du dîner du monde
  * Script Google Apps Script à coller dans le Google Sheet de l'association
  * (Extensions > Apps Script). Mode d'emploi : voir LISEZMOI.md dans ce dossier.
  *
@@ -15,16 +15,18 @@
  *     et n'apparaît dans aucun e-mail.
  *
  * Après avoir collé ce script, exécutez UNE FOIS la fonction « installer » (voir LISEZMOI.md).
+ * Après une mise à jour du script, relancez aussi « installer » : les menus déroulants (heures, statuts) sont
+ *   remis à jour sur toutes les lignes, sans toucher aux réservations déjà enregistrées.
  */
 
-const CAPACITE = 80;                 // nombre total de couverts
+const CAPACITE = 100;                // nombre total de couverts (100 au maximum, capacité de la Villa Medusa)
 const COUVERTS_MAX_PAR_DEMANDE = 10;
 const ENVOYER_ACCUSE = true;         // accusé de réception automatique au visiteur
 const PREVENIR_ASSO = true;          // e-mail à l'association à chaque nouvelle demande
 const FEUILLE = 'Réservations';
 const ENTETES = ['Date', 'Prénom', 'Nom', 'E-mail', 'Téléphone', 'Couverts', 'Profil', 'Remarque', 'Statut', 'E-mail de statut envoyé', 'Heure d’arrivée', 'Importance (interne)'];
 const STATUTS = ['Reçue', 'Confirmée', "Liste d'attente", 'Annulée'];
-const HEURES = ['19 h 00', '19 h 15', '19 h 30', '19 h 45', '20 h 00', '20 h 15', '20 h 30'];
+const HEURES = ['19 h 30', '19 h 45', '20 h 00', '20 h 15', '20 h 30', '20 h 45', '21 h 00'];   // arrivées échelonnées, dîner à partir de 19 h 30
 const COL_STATUT = 9, COL_SUIVI = 10, COL_HEURE = 11, COL_IMPORTANCE = 12;
 // Pour l'équipe uniquement : n'apparaît dans aucun e-mail. La ligne se colore selon le niveau.
 const IMPORTANCES = ['★ Normale', '★★ Importante (professeur, partenaire…)', '★★★ Très importante (direction, invité d’honneur…)'];
@@ -36,8 +38,8 @@ const INFOS = {
   jour: 'Jeudi', quantieme: '28', mois: 'janvier 2027',
   lieu: 'Restaurant Villa Medusa',
   adresse: '260 chemin de la Tour Carrée, 06700 Saint-Laurent-du-Var',
-  prix: '',                                   // ex. '25 € par personne, boissons comprises'
-  paiement: '',                               // ex. 'Sur place, en espèces ou par carte'
+  prix: 'Communiqué prochainement',           // remplacer par le prix dès qu'il est fixé, ex. '45 € par personne (entrée, plat, dessert)'
+  paiement: 'Sur place, au restaurant, le soir du dîner ; rien à payer à la réservation',
   site: 'https://pangea.website',            // ajoute un lien vers la carte du dîner (laisser '' pour le retirer)
   instagram: 'pangeaoff',
 };
@@ -147,7 +149,7 @@ function carton_(heure, couverts, prenom, nom) {
   if (INFOS.lieu || INFOS.adresse) {
     lieu = `<p style="margin:22px 0 0">${etiquette_('Adresse')}</p>` +
       (INFOS.lieu ? ligne(esc_(INFOS.lieu)) : '') + (INFOS.adresse ? ligne(esc_(INFOS.adresse)) : '') +
-      (INFOS.adresse ? `<p style="margin:10px 0 0"><a href="${plan_()}" style="font:700 10px/1 ${SANS};letter-spacing:3px;text-transform:uppercase;color:${C.terraTexte};text-decoration:none;border-bottom:1px solid ${C.terra};padding-bottom:3px">Voir le plan &rarr;</a></p>` : '');
+      (INFOS.adresse ? `<p style="margin:10px 0 0"><a href="${plan_()}" style="font:700 10px/1 ${SANS};letter-spacing:3px;text-transform:uppercase;color:${C.terraTexte};text-decoration:none;border-bottom:1px solid ${C.terra};padding-bottom:3px">Voir le plan</a></p>` : '');
   }
   const extras = [['Prix', INFOS.prix], ['Paiement', INFOS.paiement]].filter(([, v]) => v)
     .map(([k, v]) => `<p style="margin:22px 0 0">${etiquette_(k)}</p>${ligne(esc_(v))}`).join('');
@@ -174,12 +176,12 @@ function rubrique_(titre, texte) {
 
 const RUBRIQUES = () => {
   const r = [
-    ['Tenue', 'Tenue correcte exigée. Le dîner du monde est une soirée soignée : venez comme pour une belle table, élégant et à l’aise.'],
+    ['Tenue', 'Tenue correcte exigée. Le dîner du monde est une soirée soignée : venez comme pour une belle table, élégant(e) et à l’aise.'],
     ['Arrivée et retard', 'Merci d’arriver à l’heure indiquée : chaque table est servie à son tour. Un léger retard est accepté dans la limite du raisonnable ; si vous savez que vous serez en retard, prévenez-nous en répondant à cet e-mail pour que nous gardions votre table.'],
-    ['Allergies et régimes', 'Tous nos plats sont végétariens, sauf le plov. Une allergie, un régime particulier ? Répondez à cet e-mail dès que possible : la cuisine en tiendra compte.'],
+    ['Allergies et régimes', 'Les allergènes de chaque plat sont indiqués sur la carte. Une allergie, un régime particulier ? Répondez à cet e-mail dès que possible : la cuisine en tiendra compte.'],
     ['Un empêchement', 'Répondez simplement à cet e-mail pour annuler ou modifier votre réservation. Votre place pourra profiter à une personne en liste d’attente.'],
   ];
-  if (INFOS.site) r.splice(2, 0, ['La carte', `Entrée, plat et dessert au choix, venus de neuf pays. <a href="${INFOS.site}/les-cartes.html" style="color:${C.terraTexte}">Découvrir la carte</a>`]);
+  if (INFOS.site) r.splice(2, 0, ['La carte', `Entrée, plat et dessert au choix, venus de neuf pays. Toutes nos boissons sont sans alcool. <a href="${INFOS.site}/les-cartes.html" style="color:${C.terraTexte}">Découvrir la carte</a>`]);
   return r;
 };
 
@@ -197,26 +199,26 @@ function emailConfirmation_(prenom, nom, couverts, heure) {
     `<p style="margin:36px 0 0;text-align:center;font:italic 22px/1.3 ${SERIF};color:${C.encre}">Avant de passer à table</p>` +
     rub.map(([t, x]) => rubrique_(t, x)).join('') + '<p style="margin:30px 0 0;font-size:0">&nbsp;</p>';
   return {
-    subject: 'Votre table est confirmée · Le dîner du monde',
+    subject: 'Votre table est confirmée - Le dîner du monde',
     html: gabarit_('Votre table est confirmée', 'nous avons le plaisir de vous confirmer votre réservation. Voici tout ce qu’il faut savoir avant de passer à table.', contenu, prenom),
     body: texteBrut_(prenom, ['Bonne nouvelle : votre table est confirmée pour le dîner du monde.', infosTexte_(heure, couverts),
-      ...rub.map(([t, x]) => `${t.toUpperCase()}\n${x.replace(/<[^>]+>/g, '')}`)]),
+      ...rub.map(([t, x]) => `${t.toUpperCase()}\n${x.replace(/<a href="([^"]+)"[^>]*>([^<]*)<\/a>/g, '$2 : $1').replace(/<[^>]+>/g, '')}`)]),
   };
 }
 
 function emailHoraire_(prenom, nom, couverts, heure) {
   return {
-    subject: 'Nouvel horaire pour votre table · Le dîner du monde',
-    html: gabarit_('Votre horaire a changé', `l’heure d’arrivée de votre table a été modifiée. Vous êtes désormais attendu à <strong>${esc_(heure)}</strong>. Tout le reste est inchangé.`,
+    subject: 'Nouvel horaire pour votre table - Le dîner du monde',
+    html: gabarit_('Votre horaire a changé', `l’heure d’arrivée de votre table a été modifiée. Vous êtes désormais attendu(e) à <strong>${esc_(heure)}</strong>. Tout le reste est inchangé.`,
       carton_(heure, couverts, prenom, nom), prenom),
-    body: texteBrut_(prenom, [`L'heure d'arrivée de votre table a été modifiée : vous êtes désormais attendu à ${heure}.`, infosTexte_(heure, couverts)]),
+    body: texteBrut_(prenom, [`L'heure d'arrivée de votre table a été modifiée : vous êtes désormais attendu(e) à ${heure}.`, infosTexte_(heure, couverts)]),
   };
 }
 
 function emailAnnulation_(prenom, couverts) {
   const contenu = `<p style="margin:10px 0 30px;text-align:center;font:15px/1.7 ${SERIF};color:${C.doux}">S’il s’agit d’une erreur, répondez simplement à cet e-mail : nous reprendrons votre demande avec plaisir.</p>`;
   return {
-    subject: 'Votre réservation est annulée · Le dîner du monde',
+    subject: 'Votre réservation est annulée - Le dîner du monde',
     html: gabarit_('Réservation annulée', `votre réservation de ${esc_(couverts)} couvert${Number(couverts) > 1 ? 's' : ''} pour le dîner du monde du ${INFOS.jour.toLowerCase()} ${INFOS.quantieme} ${INFOS.mois} a bien été annulée.`, contenu, prenom),
     body: texteBrut_(prenom, [`Votre réservation de ${couverts} couvert(s) pour le dîner du monde du ${INFOS.jour.toLowerCase()} ${INFOS.quantieme} ${INFOS.mois} a été annulée.`,
       "S'il s'agit d'une erreur, répondez simplement à cet e-mail et nous reprendrons votre demande."]),
@@ -227,12 +229,12 @@ function emailReception_(prenom, nom, couverts, attente) {
   const contenu = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:26px 0 30px;border-collapse:collapse;border-top:1px solid ${C.filet};border-bottom:1px solid ${C.filet}">
 <tr><td style="padding:20px 0;text-align:center">${etiquette_('Votre demande')}
 <p style="margin:8px 0 0;font:17px/1.5 ${SERIF};color:${C.encre}">${esc_(couverts)} couvert${Number(couverts) > 1 ? 's' : ''}, au nom de ${esc_(prenom)} ${esc_(nom)}</p>
-<p style="margin:4px 0 0;font:15px/1.5 ${SERIF};color:${C.doux}">${INFOS.jour} ${INFOS.quantieme} ${INFOS.mois}, dès 19 h, à la Villa Medusa</p></td></tr></table>`;
+<p style="margin:4px 0 0;font:15px/1.5 ${SERIF};color:${C.doux}">${INFOS.jour} ${INFOS.quantieme} ${INFOS.mois}, à partir de 19 h 30, à la Villa Medusa</p></td></tr></table>`;
   return attente
-    ? { subject: "Vous êtes sur liste d'attente · Le dîner du monde",
+    ? { subject: "Vous êtes sur liste d'attente - Le dîner du monde",
         html: gabarit_('Liste d’attente', 'toutes les tables sont réservées pour le moment. Votre demande est inscrite sur liste d’attente : nous vous écrivons dès qu’une place se libère.', contenu, prenom),
         body: texteBrut_(prenom, ["Toutes les tables sont réservées pour le moment : votre demande est inscrite sur liste d'attente. Nous vous écrivons dès qu'une place se libère.", `Votre demande : ${couverts} couvert(s), au nom de ${prenom} ${nom}`]) }
-    : { subject: 'Nous avons bien reçu votre demande · Le dîner du monde',
+    : { subject: 'Nous avons bien reçu votre demande - Le dîner du monde',
         html: gabarit_('Merci pour votre demande', 'nous avons bien reçu votre demande de table pour le dîner du monde. Nous revenons vers vous très vite pour la confirmer, avec votre heure d’arrivée et toutes les informations pratiques.', contenu, prenom),
         body: texteBrut_(prenom, ['Nous avons bien reçu votre demande de table pour le dîner du monde. Nous revenons vers vous très vite pour la confirmer, avec votre heure d’arrivée et toutes les informations pratiques.', `Votre demande : ${couverts} couvert(s), au nom de ${prenom} ${nom}`]) };
 }
@@ -241,7 +243,7 @@ function emailReception_(prenom, nom, couverts, attente) {
 function apercuEmails() {
   const moi = Session.getEffectiveUser().getEmail();
   [emailReception_('Prénom', 'Nom', 2, false), emailReception_('Prénom', 'Nom', 2, true), emailConfirmation_('Prénom', 'Nom', 2, '19 h 30'),
-   emailHoraire_('Prénom', 'Nom', 2, '20 h 00'), emailAnnulation_('Prénom', 2)]
+   emailHoraire_('Prénom', 'Nom', 2, '20 h 15'), emailAnnulation_('Prénom', 2)]
     .forEach((m) => MailApp.sendEmail({ to: moi, name: 'PANGEA', subject: '[Aperçu] ' + m.subject, body: m.body, htmlBody: m.html }));
 }
 
