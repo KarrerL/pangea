@@ -24,6 +24,7 @@ const CAPACITE = 100;                // nombre total de couverts (100 au maximum
 const COUVERTS_MAX_PAR_DEMANDE = 10;
 const ENVOYER_ACCUSE = true;         // accusé de réception automatique au visiteur
 const PREVENIR_ASSO = true;          // e-mail à l'association à chaque nouvelle demande
+const CONTACT = 'contact@pangea.website';   // adresse de réponse des e-mails (redirigée vers la boîte Gmail de l'association)
 const FEUILLE = 'Réservations';
 const ENTETES = ['Date', 'Prénom', 'Nom', 'E-mail', 'Téléphone', 'Couverts', 'Profil', 'Remarque', 'Statut', 'E-mail de statut envoyé', 'Heure d’arrivée', 'Importance (interne)', 'Heure souhaitée'];
 const STATUTS = ['Reçue', 'Confirmée', "Liste d'attente", 'Annulée'];
@@ -104,7 +105,7 @@ function quandStatutChange(e) {
       trace = 'Annulée · ';
     } else continue;
 
-    MailApp.sendEmail({ to: String(email), name: 'PANGEA', subject: message.subject, body: message.body, htmlBody: message.html });
+    MailApp.sendEmail({ to: String(email), name: 'PANGEA', replyTo: CONTACT, subject: message.subject, body: message.body, htmlBody: message.html });
     f.getRange(ligne, COL_SUIVI).setValue(trace + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm'));
   }
 }
@@ -139,6 +140,7 @@ function gabarit_(titre, intro, contenu, prenom) {
 <tr><td style="background:${C.nuit};padding:26px 32px;text-align:center">
   <p style="margin:0;font:italic 18px/1.4 ${SERIF};color:${C.or}">Le goût, l’amitié et le partage</p>
   <p style="margin:12px 0 0;font:700 10px/1.8 ${SANS};letter-spacing:3px;text-transform:uppercase"><a href="https://www.instagram.com/${INFOS.instagram}/" style="color:${C.creme};text-decoration:none">Instagram @${INFOS.instagram}</a></p>
+  <p style="margin:6px 0 0;font:700 10px/1.8 ${SANS};letter-spacing:2px"><a href="mailto:${CONTACT}" style="color:${C.creme};text-decoration:none">${CONTACT}</a></p>
 </td></tr>
 </table></div>`;
 }
@@ -187,7 +189,7 @@ const RUBRIQUES = () => {
 };
 
 function texteBrut_(prenom, phrases) {
-  return `Bonjour ${prenom},\n\n${phrases.join('\n\n')}\n\nÀ très vite à table,\nL'équipe PANGEA\nInstagram @${INFOS.instagram}`;
+  return `Bonjour ${prenom},\n\n${phrases.join('\n\n')}\n\nÀ très vite à table,\nL'équipe PANGEA\n${CONTACT}\nInstagram @${INFOS.instagram}`;
 }
 function infosTexte_(heure, couverts) {
   return [`${INFOS.jour} ${INFOS.quantieme} ${INFOS.mois}`, heure ? `Arrivée : ${heure}` : '', INFOS.lieu, INFOS.adresse ? `Adresse : ${INFOS.adresse}` : '',
@@ -247,7 +249,7 @@ function apercuEmails() {
   const moi = Session.getEffectiveUser().getEmail();
   [emailReception_('Prénom', 'Nom', 2, false, '20 h 00'), emailReception_('Prénom', 'Nom', 2, true, ''), emailConfirmation_('Prénom', 'Nom', 2, '19 h 30'),
    emailHoraire_('Prénom', 'Nom', 2, '20 h 15'), emailAnnulation_('Prénom', 2)]
-    .forEach((m) => MailApp.sendEmail({ to: moi, name: 'PANGEA', subject: '[Aperçu] ' + m.subject, body: m.body, htmlBody: m.html }));
+    .forEach((m) => MailApp.sendEmail({ to: moi, name: 'PANGEA', replyTo: CONTACT, subject: '[Aperçu] ' + m.subject, body: m.body, htmlBody: m.html }));
 }
 
 /* ======================================================================
@@ -283,7 +285,7 @@ function doPost(e) {
 
     if (ENVOYER_ACCUSE) {
       const m = emailReception_(prenom, nom, couverts, statut !== 'Reçue', souhait);
-      MailApp.sendEmail({ to: email, name: 'PANGEA', subject: m.subject, body: m.body, htmlBody: m.html });
+      MailApp.sendEmail({ to: email, name: 'PANGEA', replyTo: CONTACT, subject: m.subject, body: m.body, htmlBody: m.html });
     }
     if (PREVENIR_ASSO) {
       const resume = `${prenom} ${nom}\n${couverts} couvert(s)\nTéléphone : ${tel}\nE-mail : ${email}\nProfil : ${nettoie_(p.profil)}\nHeure souhaitée : ${souhait || 'pas de préférence'}\nRemarque : ${nettoie_(p.remarque, 500) || 'aucune'}`;
