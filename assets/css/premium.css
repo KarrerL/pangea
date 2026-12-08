@@ -325,6 +325,7 @@ body.tiroir-ouvert { overflow: hidden; }
 .carton-infos div { padding: 1.3rem 0.5rem; }
 .carton-infos div:nth-child(even) { border-left: 1px solid var(--encre-trait); }
 .carton-infos div:nth-child(n+3) { border-top: 1px solid var(--encre-trait); }
+.carton-infos div:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* nombre impair : la dernière case prend toute la largeur */
 .carton-infos dt { font-size: 0.64rem; color: var(--terracotta-texte); }
 .carton-infos dd { margin: 0.45rem 0 0; font-family: var(--display); font-size: 1.2rem; line-height: 1.2; letter-spacing: 0.04em; }
 .carton-texte { color: var(--encre-doux); max-width: 28rem; margin: 0 auto; }
