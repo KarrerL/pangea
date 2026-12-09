@@ -444,6 +444,8 @@ body.tiroir-ouvert { overflow: hidden; }
 .pied-colonnes a { text-decoration: none; transition: color 0.5s var(--lent); }
 .pied-colonnes a:hover { color: var(--or); }
 .pied-mentions { margin-top: 3.5rem; color: rgb(248 233 207 / 0.45); font-size: 0.62rem; }
+.pied-mentions a { color: inherit; text-decoration: none; border-bottom: 1px solid rgb(248 233 207 / 0.25); transition: color 0.5s var(--lent), border-color 0.5s var(--lent); }
+.pied-mentions a:hover { color: var(--or); border-color: var(--or); }
 
 /* Lenis gère le défilement amorti : on coupe le défilement doux natif */
 html.lenis, html.lenis body { height: auto; }
