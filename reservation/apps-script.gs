@@ -184,7 +184,7 @@ const RUBRIQUES = () => {
     ['Allergies et régimes', 'Les allergènes de chaque plat sont indiqués sur la carte. Une allergie, un régime particulier ? Répondez à cet e-mail dès que possible : la cuisine en tiendra compte.'],
     ['Un empêchement', 'Répondez simplement à cet e-mail pour annuler ou modifier votre réservation. Votre place pourra profiter à une personne en liste d’attente.'],
   ];
-  if (INFOS.site) r.splice(2, 0, ['La carte', `Entrée, plat et dessert au choix, venus de neuf pays. Toutes nos boissons sont sans alcool. <a href="${INFOS.site}/les-cartes.html" style="color:${C.terraTexte}">Découvrir la carte</a>`]);
+  if (INFOS.site) r.splice(2, 0, ['La carte', `Entrée, plat et dessert au choix, venus de neuf pays. Toutes nos boissons sont sans alcool. <a href="${INFOS.site}/les-cartes/" style="color:${C.terraTexte}">Découvrir la carte</a>`]);
   return r;
 };
 

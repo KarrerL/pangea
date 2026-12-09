@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable · PANGEA</title>
+<meta name="description" content="Cette page n’existe pas ou a changé d’adresse.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PANGEA">
+<meta property="og:title" content="Page introuvable · PANGEA">
+<meta property="og:description" content="Cette page n’existe pas ou a changé d’adresse.">
+<meta property="og:image" content="https://pangea.website/assets/img/cartes/affiche-1.jpg">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="/assets/img/logo/pangea-favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/premium.css?v=20261209">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="page-interne" id="haut">
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<div class="progression" aria-hidden="true"></div>
+
+<header class="entete">
+  <button class="burger" type="button" aria-expanded="false" aria-controls="tiroir" aria-label="Ouvrir le menu">
+    <span class="burger-traits" aria-hidden="true"><span></span><span></span></span><span class="burger-texte">Menu</span>
+  </button>
+  <a class="entete-logo" href="/" aria-label="PANGEA, accueil"><img src="/assets/img/logo/pangea-logo.svg" alt="" width="554" height="174"></a>
+  <button class="entete-reserver" type="button" data-reserver>Réserver</button>
+</header>
+
+<nav class="tiroir" id="tiroir" aria-label="Menu">
+  <div class="tiroir-formes" aria-hidden="true"><span class="forme"></span><span class="forme"></span></div>
+  <div class="tiroir-grille">
+    <div class="tiroir-liens">
+      <a href="/" style="--i: 0"><span class="tiroir-num">01</span><span class="tiroir-mot">Accueil</span></a>
+      <a href="/la-carte/" style="--i: 1"><span class="tiroir-num">02</span><span class="tiroir-mot">La carte</span></a>
+      <a href="/notre-projet/" style="--i: 2"><span class="tiroir-num">03</span><span class="tiroir-mot">Notre projet</span></a>
+      <a href="/equipe/" style="--i: 3"><span class="tiroir-num">04</span><span class="tiroir-mot">L’équipe</span></a>
+      <a href="/le-diner/" style="--i: 4"><span class="tiroir-num">05</span><span class="tiroir-mot">Le dîner</span></a>
+      <a href="/questions/" style="--i: 5"><span class="tiroir-num">06</span><span class="tiroir-mot">Questions</span></a>
+      <a href="/soutenir/" style="--i: 6"><span class="tiroir-num">07</span><span class="tiroir-mot">Soutenir</span></a>
+    </div>
+    <div class="tiroir-aside">
+      <p class="tiroir-signature">Le monde se met à table</p>
+      <p class="tiroir-date">Jeudi 28 janvier 2027 · Villa Medusa</p>
+      <button class="bouton bouton--plein" type="button" data-reserver>Réserver une table</button>
+      <p class="tiroir-contact"><a href="mailto:contact@pangea.website">contact@pangea.website</a><a href="https://www.instagram.com/pangeaoff/" rel="noopener">Instagram @pangeaoff</a></p>
+    </div>
+  </div>
+</nav>
+
+<main id="contenu">
+
+<section class="soutenir page-introuvable" aria-labelledby="titre-404">
+  <p class="surtitre petites-capitales">Erreur 404</p>
+  <h1 id="titre-404" class="titre-section" data-lettres>Page introuvable</h1>
+  <p class="section-note">Cette page n’existe pas, ou elle a changé d’adresse.</p>
+  <div class="soutenir-liste">
+    <a class="ligne-lien" href="/"><span>Retour à l’accueil</span><small>pangea.website</small></a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ Demande de réservation ============ -->
+<dialog class="reservation" id="reservation" aria-labelledby="titre-reservation">
+  <form class="reservation-carton" method="dialog" novalidate>
+    <button class="reservation-fermer" type="button" data-fermer aria-label="Fermer">×</button>
+    <p class="surtitre petites-capitales">Le dîner du monde · Jeudi 28 janvier 2027</p>
+    <h2 id="titre-reservation" class="reservation-titre">Réserver une table</h2>
+    <p class="reservation-chapo">Votre demande est enregistrée sous réserve de places disponibles. Indiquez l’heure d’arrivée qui vous arrange&nbsp;: l’équipe vous confirme ensuite votre table et votre heure, en étalant les arrivées pour que chaque table soit bien servie.</p>
+    <p class="reservation-places" hidden><span></span> couverts encore disponibles</p>
+    <div class="reservation-grille">
+      <label class="champ"><span>Prénom</span><input name="prenom" autocomplete="given-name" required></label>
+      <label class="champ"><span>Nom</span><input name="nom" autocomplete="family-name" required></label>
+      <label class="champ"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+      <label class="champ"><span>Téléphone</span><input name="telephone" type="tel" autocomplete="tel" required></label>
+      <div class="champ champ--couverts">
+        <span id="libelle-couverts">Nombre de couverts</span>
+        <div class="couverts" role="group" aria-labelledby="libelle-couverts">
+          <button type="button" data-moins aria-label="Un couvert de moins">−</button>
+          <output name="couverts" aria-live="polite">2</output>
+          <button type="button" data-plus aria-label="Un couvert de plus">+</button>
+        </div>
+      </div>
+      <label class="champ"><span>Vous êtes</span>
+        <select name="profil">
+          <option>Étudiant ou étudiante</option>
+          <option>Enseignant ou personnel</option>
+          <option>Famille ou ami</option>
+          <option>Partenaire</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <label class="champ champ--large"><span>Heure d’arrivée souhaitée <small>(confirmée par e-mail)</small></span>
+        <select name="heure">
+          <option value="">Pas de préférence</option>
+          <option>19 h 30</option>
+          <option>19 h 45</option>
+          <option>20 h 00</option>
+          <option>20 h 15</option>
+          <option>20 h 30</option>
+          <option>20 h 45</option>
+          <option>21 h 00</option>
+        </select>
+      </label>
+      <label class="champ-piege" aria-hidden="true">Site web<input name="site" tabindex="-1" autocomplete="off"></label>
+      <label class="champ champ--large"><span>Allergies, régime, navette, remarque <small>(facultatif)</small></span><textarea name="remarque" rows="3"></textarea></label>
+    </div>
+    <label class="accord"><input type="checkbox" name="accord" required><span>J’ai compris que cette demande ne vaut confirmation qu’après la réponse de PANGEA, sous réserve de places disponibles. J’accepte que mes coordonnées, et mes allergies si je les indique, servent uniquement à traiter ma réservation et à adapter mon repas (<a href="/conditions/#reservation" target="_blank">conditions</a>, <a href="/mentions-legales/#donnees" target="_blank">données personnelles</a>).</span></label>
+    <p class="reservation-erreur" role="alert" hidden></p>
+    <div class="reservation-actions">
+      <button class="bouton bouton--plein" type="submit">Envoyer ma demande</button>
+      <p class="reservation-aide">Vous recevez un accusé de réception par e-mail.</p>
+    </div>
+    <div class="reservation-merci" hidden>
+      <p class="reservation-titre">Merci&nbsp;!</p>
+      <p class="reservation-merci-texte">Votre demande est bien enregistrée. Nous revenons vers vous très vite pour confirmer votre table.</p>
+      <button class="bouton" type="button" data-fermer>Fermer</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="pied">
+  <a class="pied-haut" href="#haut">Remonter</a>
+  <div class="pied-logo-cadre"><img class="pied-logo" src="/assets/img/logo/pangea-logo.svg" alt="PANGEA" width="554" height="174" loading="lazy"></div>
+  <p class="pied-devise">Le goût, l’amitié et le partage</p>
+  <div class="pied-contact">
+    <a class="contact" href="mailto:contact@pangea.website">
+      <span class="contact-libelle">Nous écrire</span>
+      <span class="contact-valeur">contact@pangea.website</span>
+      <span class="contact-fleche" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="contact" href="https://www.instagram.com/pangeaoff/" rel="noopener">
+      <span class="contact-libelle">Nous suivre sur Instagram</span>
+      <span class="contact-valeur">@pangeaoff</span>
+      <span class="contact-fleche" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+  <p class="pied-legal"><a href="/mentions-legales/">Mentions légales et confidentialité</a><a href="/conditions/">Conditions d’utilisation et de réservation</a></p>
+  <p class="pied-mentions">© 2026 PANGEA · Site réalisé par Loïc KARRER</p>
+</footer>
+
+<script src="/assets/js/vendor/gsap.min.js"></script>
+<script src="/assets/js/vendor/ScrollTrigger.min.js"></script>
+<script src="/assets/js/vendor/lenis.min.js"></script>
+<script src="/assets/js/premium.js?v=20261209"></script>
+</body>
+</html>

@@ -754,3 +754,10 @@ html.lenis, html.lenis body { height: auto; }
 .don-iban span { color: var(--or); font-size: 0.62rem; }
 .don-iban code { font-family: var(--sans); color: var(--creme); font-size: 0.95rem; letter-spacing: 0.06em; }
 .don-note { margin: 1.6rem auto 0; max-width: 36rem; text-align: center; font-size: 0.9rem; color: var(--creme-doux); }
+
+/* ---------- Pages intérieures (une page par rubrique du menu) ---------- */
+.page-interne main > section:first-child { padding-top: clamp(8.5rem, 15vw, 11rem); }
+.page-interne main > section:last-child { padding-bottom: clamp(4.5rem, 9vw, 7rem); }
+.tiroir-liens a[aria-current="page"] { color: var(--or); }
+.accueil-pages { padding-bottom: clamp(4.5rem, 9vw, 7rem); }
+.page-introuvable { min-height: 70vh; }

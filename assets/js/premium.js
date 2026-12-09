@@ -40,6 +40,7 @@
   const G = window.gsap, ST = window.ScrollTrigger;
   if (!G || !ST) { racine.classList.remove("avec-intro"); return; }
   G.registerPlugin(ST);
+  G.config({ nullTargetWarn: false });   // chaque page n'a qu'une partie des sections
   racine.classList.add("anime");
   if (doux) racine.classList.add("doux");
 
@@ -109,6 +110,8 @@
 
   /* ---------- Ouverture ---------- */
   const titre = document.querySelector(".ouverture-titre");
+  if (!titre) racine.classList.remove("avec-intro");   // pages intérieures : pas de rideau
+  if (titre) {
   const ouverture = G.timeline({ paused: true, defaults: { ease: "expo.out" } })
     .from(titre.querySelectorAll(".car"), { yPercent: 115 * k, opacity: doux ? 0 : 1, rotate: 7 * k, duration: 1.6, stagger: { each: 0.035, from: "start" } }, 0)
     .from(".filet-or", { scaleX: 0, duration: 1.6, ease: "power3.inOut" }, "-=1.1")
@@ -139,6 +142,7 @@
       document.querySelector(".ouverture").addEventListener("pointermove", (e) => { hx((e.clientX - innerWidth / 2) * 0.35); hy((e.clientY - innerHeight / 2) * 0.35); });
     }
   }
+  }
 
   /* ---------- La maison : les mots s'allument à mesure qu'on lit ---------- */
   G.from(".monogramme", { scale: doux ? 1 : 0.5, rotate: -20 * k, opacity: 0, duration: 1.4, ease: "back.out(1.7)", scrollTrigger: { trigger: ".maison", start: "top 70%" } });
@@ -149,7 +153,7 @@
   G.from(".maison-signature", { opacity: 0, letterSpacing: doux ? "0.28em" : "0.7em", duration: 2, ease: "power3.out", scrollTrigger: { trigger: ".maison-signature", start: "top 90%" } });
 
   /* ---------- La carte : les trois cartons se posent, la couleur monte, la signature s'écrit ---------- */
-  G.timeline({ scrollTrigger: { trigger: ".services", start: "top 78%" }, defaults: { ease: "expo.out" } })
+  if (document.querySelector(".services")) G.timeline({ scrollTrigger: { trigger: ".services", start: "top 78%" }, defaults: { ease: "expo.out" } })
     .from(".service", { y: 90 * k, rotateX: 14 * k, rotate: (i) => (i - 1) * 3 * k, opacity: 0, duration: 1.6, stagger: 0.14 })
     .from(".service-fond", { clipPath: "inset(100% 0% 0% 0%)", duration: 1.4, ease: "power4.inOut", stagger: 0.14 }, 0.25)
     .from(".service-num", { yPercent: 40 * k, opacity: 0, duration: 1.5, stagger: 0.14 }, 0.7)
@@ -165,7 +169,8 @@
   });
 
   /* ---------- Interlude : deux lignes qui se rejoignent ---------- */
-  if (!doux) {
+  if (!document.querySelector(".interlude")) { /* pas d'interlude sur cette page */ }
+  else if (!doux) {
     G.timeline({ scrollTrigger: { trigger: ".interlude", start: "top top", end: "+=120%", scrub: 0.8, pin: ".interlude-scene" } })
       .fromTo(".interlude-ligne--1", { xPercent: -60, opacity: 0.15 }, { xPercent: 0, opacity: 1, ease: "power2.out" }, 0)
       .fromTo(".interlude-ligne--2", { xPercent: 60, opacity: 0.15 }, { xPercent: 0, opacity: 1, ease: "power2.out" }, 0)
@@ -185,7 +190,7 @@
   });
 
   /* ---------- La démarche ---------- */
-  G.from(".pilier", {
+  if (document.querySelector(".piliers")) G.from(".pilier", {
     y: 50 * k, opacity: 0, duration: 1.5, stagger: 0.18, ease: "expo.out",
     scrollTrigger: { trigger: ".piliers", start: "top 82%", onEnter: () => document.querySelector(".piliers").classList.add("ouvert") },
   });
@@ -290,7 +295,7 @@
   }
 
   /* ---------- Le lieu du dîner ---------- */
-  G.timeline({ scrollTrigger: { trigger: ".lieu-bloc", start: "top 82%" }, defaults: { ease: "expo.out" } })
+  if (document.querySelector(".lieu-bloc")) G.timeline({ scrollTrigger: { trigger: ".lieu-bloc", start: "top 82%" }, defaults: { ease: "expo.out" } })
     .from(".lieu-bloc", { clipPath: "inset(0% 50% 0% 50%)", duration: 1.4, ease: "power4.inOut" })
     .from(".lieu-bloc > *", { y: 16 * k, opacity: 0, duration: 1.1, stagger: 0.12 }, 0.6);
 
@@ -308,7 +313,7 @@
   });
 
   /* ---------- Le carton : posé sur la table, puis le sceau ---------- */
-  G.fromTo(".carton", { rotateX: 32 * k, rotateZ: -4 * k, y: 140 * k, opacity: 0 }, {
+  if (document.querySelector(".carton")) G.fromTo(".carton", { rotateX: 32 * k, rotateZ: -4 * k, y: 140 * k, opacity: 0 }, {
     rotateX: 0, rotateZ: 0, y: 0, opacity: 1, ease: "power2.out",
     scrollTrigger: { trigger: ".infos", start: "top 85%", end: "center 60%", scrub: 0.9 },
   });
