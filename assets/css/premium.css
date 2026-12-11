@@ -798,3 +798,12 @@ html.lenis, html.lenis body { height: auto; }
   .visionneuse-prec, .visionneuse-suiv { top: auto; bottom: 1.2rem; }
   .visionneuse-prec { left: calc(50% - 3.6rem); } .visionneuse-suiv { right: calc(50% - 3.6rem); }
 }
+
+/* ---------- Corrections mobile et tablette ---------- */
+/* Fenêtre de réservation : elle défile au doigt, la page derrière ne bouge pas */
+.reservation, .tiroir { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+@media (hover: none) { html:has(dialog[open]) { overflow: hidden; } }
+/* Écriture penchée : sur iPhone et iPad, chaque lettre est coupée à sa boîte. On agrandit la boîte sans déplacer le texte. */
+.ligne--signature .car { padding: 0.4em 0.35em; margin: -0.4em -0.35em; will-change: auto; }
+.ouverture-titre .ligne--signature .mot { padding: 0.45em 0.4em; margin: -0.45em -0.4em; }
+.ouverture-titre .ligne--signature { padding: 0.5em 0.5em 0.3em; margin: -0.5em -0.5em -0.28em; }

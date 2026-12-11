@@ -22,6 +22,8 @@
   const burger = document.querySelector(".burger");
   const tiroir = document.getElementById("tiroir");
   let lenis = null;
+  /* Fenêtres et menu : le défilement amorti ne doit jamais bloquer leur propre défilement (doigt ou molette) */
+  document.querySelectorAll("dialog, .tiroir").forEach((d) => d.setAttribute("data-lenis-prevent", ""));
   const basculer = (ouvrir) => {
     burger.setAttribute("aria-expanded", String(ouvrir));
     burger.setAttribute("aria-label", ouvrir ? "Fermer le menu" : "Ouvrir le menu");
