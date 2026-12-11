@@ -807,3 +807,24 @@ html.lenis, html.lenis body { height: auto; }
 .ligne--signature .car { padding: 0.4em 0.35em; margin: -0.4em -0.35em; will-change: auto; }
 .ouverture-titre .ligne--signature .mot { padding: 0.45em 0.4em; margin: -0.45em -0.4em; }
 .ouverture-titre .ligne--signature { padding: 0.5em 0.5em 0.3em; margin: -0.5em -0.5em -0.28em; }
+/* Le cercle de l'ouverture ne passe plus sur « Le monde », écrit plus grand */
+@media (max-width: 1180px) {
+  .ouverture-formes .forme--a { width: 26vmax; height: 26vmax; right: -14vmax; top: -6vmax; }
+}
+@media (max-width: 900px) { .ouverture-titre .ligne--signature { font-size: 0.78em; } }
+.note-date { white-space: nowrap; }
+@media (max-width: 640px) { .note-date { display: block; margin-bottom: 0.5em; } .note-point { display: none; } }
+/* Menu ouvert : les liens ne passent plus sous l'en-tête */
+@media (max-width: 860px) { body.tiroir-ouvert .entete { background: var(--nuit); } }
+.burger { min-width: 2.75rem; min-height: 2.75rem; }
+/* Réservation : formulaire clair (case à cocher blanche), croix toujours visible */
+.reservation { color-scheme: light; touch-action: pan-y; }
+.reservation-fermer { position: sticky; z-index: 2; top: 0.9rem; right: auto; display: block; width: 2.75rem; height: 2.75rem; margin: -1.6rem -0.5rem -1.15rem auto; background: var(--papier); border-radius: 50%; }
+.couverts button { width: 2.75rem; height: 2.75rem; }
+/* Menu : les décors ne créent plus de défilement dans le vide, ni de trait sur les liens */
+.tiroir { overflow-x: hidden; }
+.tiroir-formes { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+@media (max-width: 860px) { .tiroir-formes .forme:last-child { right: -18vmax; } }
+.reservation { scrollbar-color: rgb(68 47 41 / 0.4) var(--papier); }
+.reservation .surtitre, .ouverture-chapo { text-wrap: balance; }
+.champ input[aria-invalid="true"] { border-bottom-width: 2px; }

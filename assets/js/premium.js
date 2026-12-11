@@ -32,7 +32,7 @@
     document.body.classList.toggle("tiroir-ouvert", ouvrir);
     if (lenis) ouvrir ? lenis.stop() : lenis.start();
   };
-  burger.addEventListener("click", () => basculer(burger.getAttribute("aria-expanded") !== "true"));
+  burger.addEventListener("click", () => basculer(burger.getAttribute("aria-expanded") !== "true"));  entete.querySelector(".entete-logo").addEventListener("click", () => basculer(false));
   tiroir.querySelectorAll("a, [data-reserver]").forEach((a) => a.addEventListener("click", () => basculer(false)));
   addEventListener("keydown", (e) => { if (e.key === "Escape" && tiroir.classList.contains("ouvert")) basculer(false); });
   const surDefilement = () => entete.classList.toggle("defile", scrollY > 60);
@@ -246,8 +246,10 @@
     form.querySelector("[data-plus]").addEventListener("click", () => majCouverts(couverts + 1));
     const ouvrir = () => {
       form.classList.remove("envoye"); form.querySelector(".reservation-merci").hidden = true; erreur.hidden = true;
+      if (dlg.open) return;
+      if (tiroir.classList.contains("ouvert")) basculer(false);
       if (lenis) lenis.stop();
-      dlg.showModal();
+      dlg.showModal(); dlg.scrollTop = 0;
       const places = form.querySelector(".reservation-places");
       if (RESERVATION_URL) fetch(RESERVATION_URL).then((r) => r.json()).then((rep) => {
         if (rep.ok && typeof rep.restantes === "number") { places.querySelector("span").textContent = rep.restantes; places.hidden = false; }
@@ -260,7 +262,7 @@
     document.querySelectorAll("[data-reserver]").forEach((b) => b.addEventListener("click", ouvrir));
     dlg.querySelectorAll("[data-fermer]").forEach((b) => b.addEventListener("click", fermer));
     dlg.addEventListener("click", (e) => { if (e.target === dlg) fermer(); });
-    dlg.addEventListener("cancel", (e) => { e.preventDefault(); fermer(); });
+    dlg.addEventListener("cancel", (e) => { e.preventDefault(); fermer(); });    if (location.hash === "#reserver") ouvrir();   // lien direct depuis les autres pages
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const champs = [...form.querySelectorAll("input[required]")];
