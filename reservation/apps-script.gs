@@ -41,7 +41,7 @@ const INFOS = {
   lieu: 'Restaurant Villa Medusa',
   adresse: '260 chemin de la Tour Carrée, 06700 Saint-Laurent-du-Var',
   prix: 'Communiqué prochainement',           // remplacer par le prix dès qu'il est fixé, ex. '45 € par personne (entrée, plat, dessert)'
-  paiement: 'Sur place, au restaurant, le soir du dîner ; rien à payer à la réservation',
+  paiement: 'Sur place, le soir du dîner, auprès de PANGEA, par carte bancaire ou en espèces ; rien à payer à la réservation',
   site: 'https://pangea.website',            // ajoute un lien vers la carte du dîner (laisser '' pour le retirer)
   instagram: 'pangeaoff',
 };
