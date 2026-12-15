@@ -118,7 +118,7 @@
     .from(titre.querySelectorAll(".car"), { yPercent: 115 * k, opacity: doux ? 0 : 1, rotate: 7 * k, duration: 1.6, stagger: { each: 0.035, from: "start" } }, 0)
     .from(".filet-or", { scaleX: 0, duration: 1.6, ease: "power3.inOut" }, "-=1.1")
     .from(".ouverture-chapo", { opacity: 0, y: 18 * k, duration: 1.4 }, "-=1")
-    .from(".ouverture .bouton", { opacity: 0, y: 18 * k, duration: 1.4 }, "-=1.15")
+    .from(".ouverture-actions", { opacity: 0, y: 18 * k, duration: 1.4 }, "-=1.15")   // le bouton et le lien apparaissent ensemble
     .from(".ouverture-note", { opacity: 0, letterSpacing: doux ? "0.28em" : "0.6em", duration: 2, ease: "power3.out" }, "-=1.3")
     .from(".entete", { opacity: 0, y: -20 * k, duration: 1.4 }, "-=1.8");
 
@@ -252,7 +252,14 @@
       dlg.showModal(); dlg.scrollTop = 0;
       const places = form.querySelector(".reservation-places");
       if (RESERVATION_URL) fetch(RESERVATION_URL).then((r) => r.json()).then((rep) => {
-        if (rep.ok && typeof rep.restantes === "number") { places.querySelector("span").textContent = rep.restantes; places.hidden = false; }
+        if (rep.ok && typeof rep.restantes === "number") {
+          /* L'urgence dite en mots : le nombre seul ne dit pas s'il faut se dépêcher */
+          const n = Math.max(0, rep.restantes), nb = document.createElement("span"); nb.textContent = n;
+          if (n === 0) places.replaceChildren("Complet : votre demande ira sur liste d’attente");
+          else if (n <= 10) places.replaceChildren("Plus que ", nb, n === 1 ? " couvert disponible" : " couverts disponibles");
+          else places.replaceChildren(nb, " couverts encore disponibles");
+          places.hidden = false;
+        }
       }).catch(() => {});
       G.fromTo(form, { y: 40 * k, rotateX: 10 * k, opacity: 0 }, { y: 0, rotateX: 0, opacity: 1, duration: 0.9, ease: "expo.out" });
       G.from(form.querySelectorAll(".surtitre, .reservation-titre, .reservation-chapo, .champ, .accord, .reservation-actions"), { y: 12 * k, opacity: 0, duration: 0.8, stagger: 0.04, delay: 0.15, ease: "expo.out" });
