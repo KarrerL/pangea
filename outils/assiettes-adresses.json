@@ -1,0 +1,56 @@
+[
+ {
+  "cours": "entree",
+  "nom": "Mercimek köftesi",
+  "pays": "Turquie",
+  "url": "https://pangea.website/assiettes/mercimek-koftesi-uptmw/"
+ },
+ {
+  "cours": "entree",
+  "nom": "Bolinho de arroz",
+  "pays": "Brésil",
+  "url": "https://pangea.website/assiettes/bolinho-de-arroz-egysg/"
+ },
+ {
+  "cours": "entree",
+  "nom": "Zaalouk",
+  "pays": "Maroc",
+  "url": "https://pangea.website/assiettes/zaalouk-gm1hw/"
+ },
+ {
+  "cours": "plat",
+  "nom": "Yassa",
+  "pays": "Sénégal",
+  "url": "https://pangea.website/assiettes/yassa-s52gy/"
+ },
+ {
+  "cours": "plat",
+  "nom": "Bacalhau",
+  "pays": "Portugal",
+  "url": "https://pangea.website/assiettes/bacalhau-8najn/"
+ },
+ {
+  "cours": "plat",
+  "nom": "Nasi goreng",
+  "pays": "Indonésie",
+  "url": "https://pangea.website/assiettes/nasi-goreng-wer6g/"
+ },
+ {
+  "cours": "dessert",
+  "nom": "Malva pudding",
+  "pays": "Afrique du Sud",
+  "url": "https://pangea.website/assiettes/malva-pudding-aori7/"
+ },
+ {
+  "cours": "dessert",
+  "nom": "Suji halwa",
+  "pays": "Inde",
+  "url": "https://pangea.website/assiettes/suji-halwa-vo0rf/"
+ },
+ {
+  "cours": "dessert",
+  "nom": "Peach cobbler",
+  "pays": "États-Unis",
+  "url": "https://pangea.website/assiettes/peach-cobbler-nx6qa/"
+ }
+]

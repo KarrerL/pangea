@@ -1,0 +1,122 @@
+/* ==========================================================================
+   PANGEA : « L'histoire de l'assiette » (une page par plat, ouverte par QR code)
+   Lue surtout sur téléphone, à table : grands titres, paragraphes courts, contraste fort.
+   Couleur d'ouverture selon le service : entrée = or, plat = terracotta, dessert = nuit.
+   ========================================================================== */
+.assiette { --fond-ouv: var(--or); --texte-ouv: var(--encre); --pays-ouv: var(--terracotta-texte); --rond: rgb(203 87 49 / 0.22); --trait-ouv: rgb(68 47 41 / 0.35); }
+.assiette--plat { --fond-ouv: var(--terracotta); --texte-ouv: var(--creme); --pays-ouv: var(--nuit); --rond: rgb(26 18 16 / 0.16); --trait-ouv: rgb(248 233 207 / 0.45); }
+.assiette--dessert { --fond-ouv: var(--nuit-2); --texte-ouv: var(--creme); --pays-ouv: var(--or); --rond: rgb(203 87 49 / 0.26); --trait-ouv: rgb(242 190 92 / 0.4); }
+
+.assiette { background: var(--nuit); }
+.as-etiquette { font-family: var(--sans); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--or); text-align: center; }
+.sc { font-variant: small-caps; letter-spacing: 0.02em; }
+
+/* ---------- En-tête ---------- */
+.as-tete { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.2rem var(--gouttiere); color: var(--texte-ouv); }
+.as-logo { display: block; width: 6.4rem; }
+.as-logo img { width: 100%; height: auto; }
+.as-repere { font-weight: 600; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+.as-repere-num { font-family: var(--chiffres); font-size: 0.95rem; letter-spacing: 0; margin-right: 0.2rem; }
+.as-repere-sep { opacity: 0.5; margin: 0 0.15rem; }
+
+/* ---------- Ouverture : la couleur du service, le nom du plat en grand ---------- */
+.as-ouverture { position: relative; isolation: isolate; overflow: hidden; min-height: 78svh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 6.5rem var(--gouttiere) 7rem; text-align: center; background: var(--fond-ouv); color: var(--texte-ouv); }
+.as-ouverture-fond { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.as-rond { position: absolute; border-radius: 50%; }
+.as-rond--1 { width: 120vmin; height: 120vmin; right: -55vmin; top: -45vmin; background: var(--rond); }
+.as-rond--2 { width: 46vmin; height: 46vmin; left: -16vmin; bottom: -10vmin; border: 1.5px solid var(--trait-ouv); }
+.as-sur { font-weight: 600; font-size: 0.75rem; letter-spacing: 0.26em; text-transform: uppercase; }
+.as-titre { margin-top: 1.1rem; font-family: var(--display); font-size: clamp(2.9rem, 13vw, 7.5rem); line-height: 0.98; letter-spacing: 0.02em;
+  -webkit-text-stroke: var(--epaisseur) currentColor; text-wrap: balance; overflow-wrap: anywhere; }
+.as-pays { margin-top: 0.4rem; font-family: var(--signature); font-size: clamp(2.3rem, 9vw, 4.4rem); line-height: 1.1; color: var(--pays-ouv); }
+.as-accroche { margin-top: 1.4rem; max-width: 26rem; font-size: clamp(1.05rem, 4.2vw, 1.25rem); line-height: 1.5; text-wrap: balance; }
+.as-distance { margin-top: 2rem; display: grid; justify-items: center; gap: 0.2rem; padding-top: 1.2rem; border-top: 1px solid var(--trait-ouv); min-width: min(100%, 16rem); }
+.as-distance-km { font-family: var(--chiffres); font-size: 1.9rem; line-height: 1; }
+.as-distance-txt { font-size: 0.82rem; opacity: 0.85; }
+.as-defiler { position: absolute; bottom: 1.6rem; left: calc(50% - 1.4rem); width: 2.8rem; height: 2.8rem; display: grid; place-items: center; border: 1px solid var(--trait-ouv); border-radius: 50%; color: inherit; }
+.as-defiler svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .as-defiler svg { animation: as-descend 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+  @keyframes as-descend { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 3px; } }
+}
+
+/* ---------- La fiche : un carton crème qui chevauche l'ouverture ---------- */
+.as-fiche { position: relative; z-index: 2; padding: 0 var(--gouttiere); margin-top: -3.5rem; }
+.as-carton { position: relative; max-width: 40rem; margin: 0 auto; background: var(--papier); color: var(--encre); padding: 1.6rem 1.4rem;
+  box-shadow: 0 30px 60px -30px rgb(13 7 5 / 0.85); }
+.as-carton::before { content: ""; position: absolute; inset: 0.5rem; border: 1px solid rgb(203 87 49 / 0.45); pointer-events: none; }
+.as-carton div { display: grid; gap: 0.3rem; padding: 0.9rem 0.4rem; text-align: center; }
+.as-carton div + div { border-top: 1px solid var(--encre-trait); }
+.as-carton dt { font-weight: 600; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta-texte); }
+.as-carton dd { margin: 0; font-size: 1rem; line-height: 1.5; text-wrap: balance; }
+
+/* ---------- Blocs ---------- */
+.as-bloc { max-width: 44rem; margin: 0 auto; padding: clamp(4rem, 12vw, 6rem) var(--gouttiere) 0; }
+.as-h2 { margin-top: 0.8rem; font-family: var(--display); font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1.08; letter-spacing: 0.02em; text-align: center;
+  -webkit-text-stroke: var(--epaisseur) currentColor; text-wrap: balance; }
+
+/* Ce que raconte le plat : trois récits numérotés */
+.as-recits { list-style: none; margin: 2.6rem 0 0; padding: 0; display: grid; gap: 2.6rem; }
+.as-recit { display: grid; grid-template-columns: 3.2rem 1fr; column-gap: 1rem; align-items: baseline; }
+.as-recit-num { grid-row: span 2; font-family: var(--chiffres); font-size: 2.6rem; line-height: 0.9; color: var(--or); }
+.as-recit h3 { font-family: var(--display); font-size: clamp(1.4rem, 5.4vw, 1.8rem); line-height: 1.15; letter-spacing: 0.03em; text-wrap: balance; }
+.as-recit p { margin-top: 0.6rem; color: var(--creme-doux); }
+
+/* Le pays : des cartes « le saviez-vous » */
+.as-bloc--pays { max-width: 64rem; }
+.as-surprises { list-style: none; margin: 2.6rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.as-surprise { position: relative; padding: 1.8rem 1.4rem 1.7rem; border: 1px solid var(--or-trait); background: var(--nuit-2); }
+.as-surprise::before { content: ""; position: absolute; top: -1px; left: -1px; width: 0.9rem; height: 0.9rem; border-top: 1px solid var(--terracotta); border-left: 1px solid var(--terracotta); }
+.as-surprise-sur { font-weight: 600; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); }
+.as-surprise h3 { margin-top: 0.7rem; font-family: var(--display); font-size: clamp(1.45rem, 5.6vw, 1.85rem); line-height: 1.15; letter-spacing: 0.02em; color: var(--creme); text-wrap: balance; }
+.as-surprise p:last-child { margin-top: 0.7rem; color: var(--creme-doux); }
+@media (min-width: 760px) { .as-surprises { grid-template-columns: 1fr 1fr; gap: 1.4rem; } .as-surprise { padding: 2.2rem 2rem 2rem; } }
+
+/* Un mot à rapporter : la signature, en grand */
+.as-mot { max-width: 40rem; margin: clamp(4.5rem, 13vw, 7rem) auto 0; padding: 0 var(--gouttiere); text-align: center; }
+.as-mot-mot { margin-top: 1rem; font-family: var(--signature); font-size: clamp(3.4rem, 15vw, 6rem); line-height: 1.05; color: var(--or); overflow-wrap: anywhere; }
+.as-mot-pron { margin-top: 0.4rem; font-size: 0.9rem; color: var(--creme-doux); }
+.as-mot-sens { margin: 1.2rem auto 0; max-width: 30rem; font-size: 1.08rem; text-wrap: balance; }
+
+/* À raconter en rentrant : la phrase à garder, guillemets suspendus dans la marge */
+.as-raconter { max-width: 44rem; margin: clamp(4.5rem, 13vw, 7rem) auto 0; padding: 0 var(--gouttiere); }
+.as-citation { margin: 1.4rem 0 0; padding: 2rem 1.6rem; background: var(--terracotta); color: var(--creme); }
+.as-citation p { font-family: var(--display); font-size: clamp(1.45rem, 5.8vw, 2.1rem); line-height: 1.25; letter-spacing: 0.02em; text-indent: -0.62em; text-wrap: pretty; }
+@supports (hanging-punctuation: first) { .as-citation p { text-indent: 0; hanging-punctuation: first last; } }
+
+/* Les autres assiettes */
+.as-autres { max-width: 64rem; margin: clamp(4.5rem, 13vw, 7rem) auto 0; padding: 0 var(--gouttiere); }
+.as-autres-cours { margin-top: 1.8rem; }
+.as-autres-titre { font-weight: 600; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--creme-doux); padding-bottom: 0.6rem; border-bottom: 1px solid var(--creme-trait); }
+.as-autres-titre span { font-family: var(--chiffres); font-size: 0.95rem; letter-spacing: 0; color: var(--or); margin-right: 0.3rem; }
+.as-autres ul { list-style: none; margin: 0; padding: 0; }
+.as-autres a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.95rem 0; border-bottom: 1px solid var(--creme-trait); text-decoration: none; color: var(--creme); transition: color 0.5s var(--lent); }
+.as-autres a:hover { color: var(--or); }
+.as-autres a[aria-current="page"] { color: var(--or); }
+.as-autres a[aria-current="page"] .as-autres-nom::after { content: " · vous êtes ici"; font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--creme-doux); }
+.as-autres-nom { font-family: var(--display); font-size: 1.3rem; letter-spacing: 0.03em; line-height: 1.2; }
+.as-autres-pays { flex: none; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--creme-doux); }
+@media (min-width: 860px) { .as-autres { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2.4rem; } .as-autres > .as-etiquette { grid-column: 1 / -1; } }
+
+/* ---------- Pied ---------- */
+.as-pied { margin-top: clamp(4.5rem, 13vw, 7rem); padding: 3.5rem var(--gouttiere) 3rem; border-top: 1px solid var(--creme-trait); text-align: center; }
+.as-pied-devise { font-family: var(--signature); font-size: 1.8rem; color: var(--or); text-wrap: balance; }
+.as-pied-actions { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: 1.8rem; }
+.as-pied-note { margin: 2rem auto 0; max-width: 28rem; font-size: 0.8rem; color: var(--creme-doux); text-wrap: balance; }
+
+/* ---------- Apparition au fil de la lecture (fondu court, un bloc à la fois) ---------- */
+.avec-revele .revele { opacity: 0; translate: 0 1.2rem; transition: opacity 0.9s var(--lent), translate 0.9s var(--lent); }
+.avec-revele .revele.vu { opacity: 1; translate: 0; }
+
+/* ---------- Grand écran ---------- */
+@media (min-width: 760px) {
+  .as-logo { width: 8rem; }
+  .as-carton { display: grid; grid-template-columns: repeat(3, 1fr); padding: 1.4rem; }
+  .as-carton div { padding: 1rem 1.2rem; align-content: start; }
+  .as-carton dt { white-space: nowrap; letter-spacing: 0.14em; }
+  .as-carton div + div { border-top: 0; border-left: 1px solid var(--encre-trait); }
+  .as-recit { grid-template-columns: 4.6rem 1fr; }
+  .as-recit-num { font-size: 3.4rem; }
+  .as-citation { padding: 2.8rem 3rem; }
+}
