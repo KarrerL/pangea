@@ -521,6 +521,9 @@ html.lenis, html.lenis body { height: auto; }
 .reservation-merci { text-align: center; display: grid; gap: 1rem; justify-items: center; padding-top: 0.5rem; }
 .reservation-merci[hidden], .reservation-erreur[hidden] { display: none; }
 .reservation-merci .bouton { color: var(--encre); border-color: var(--encre); }
+.reservation-merci .reservation-acompte { background: var(--terracotta); border-color: var(--terracotta); color: var(--creme); }
+.reservation-merci .reservation-acompte:hover { background: var(--nuit); border-color: var(--nuit); color: var(--creme); }
+.reservation-merci .reservation-acompte[hidden] { display: none; }
 .reservation-carton.envoye > :not(.reservation-merci):not(.reservation-fermer) { display: none; }
 @media (max-width: 560px) { .reservation-grille { grid-template-columns: 1fr; } }
 .reservation-places { margin: 0.9rem auto 0; width: fit-content; padding: 0.35rem 0.9rem; border: 1px solid rgb(203 87 49 / 0.4); border-radius: 2rem;

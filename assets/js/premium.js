@@ -285,7 +285,9 @@
       const merci = (statut) => {
         form.querySelector(".reservation-merci-texte").textContent = statut === "Liste d'attente"
           ? "Toutes les places sont réservées pour le moment : votre demande est inscrite sur liste d’attente. Nous vous écrivons dès qu’une table se libère."
-          : "Votre demande est bien enregistrée. Un accusé de réception vient de partir vers votre boîte mail ; nous revenons vers vous très vite pour confirmer votre table.";
+          : "Votre demande est bien enregistrée et un accusé de réception vient de partir vers votre boîte mail. Pour confirmer votre table, réglez maintenant l’acompte de 5 € par personne sur notre billetterie HelloAsso.";
+        const acompte = form.querySelector(".reservation-acompte");
+        if (acompte) acompte.hidden = statut === "Liste d'attente";
         form.classList.add("envoye"); form.querySelector(".reservation-merci").hidden = false;
         G.from(form.querySelector(".reservation-merci"), { y: 14 * k, opacity: 0, duration: 0.8, ease: "expo.out" });
       };
