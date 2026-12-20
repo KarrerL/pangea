@@ -20,7 +20,7 @@
  *   remis à jour sur toutes les lignes, sans toucher aux réservations déjà enregistrées.
  */
 
-const CAPACITE = 100;                // nombre total de couverts (100 au maximum, capacité de la Villa Medusa)
+const CAPACITE = 60;                 // nombre total de couverts (60 au maximum, décision du 20/12/2026)
 const COUVERTS_MAX_PAR_DEMANDE = 10;
 const ENVOYER_ACCUSE = true;         // accusé de réception automatique au visiteur
 const PREVENIR_ASSO = true;          // e-mail à l'association à chaque nouvelle demande
@@ -40,8 +40,8 @@ const INFOS = {
   jour: 'Jeudi', quantieme: '28', mois: 'janvier 2027',
   lieu: 'Restaurant Villa Medusa',
   adresse: '260 chemin de la Tour Carrée, 06700 Saint-Laurent-du-Var',
-  prix: 'Communiqué prochainement',           // remplacer par le prix dès qu'il est fixé, ex. '45 € par personne (entrée, plat, dessert)'
-  paiement: 'Acompte de 5 € par personne à régler sur la billetterie HelloAsso de PANGEA (https://www.helloasso.com/associations/pangea/evenements/le-diner-du-monde), déduit de l’addition ; le reste sur place, le soir du dîner, par carte bancaire ou en espèces',
+  prix: '50 € par personne (entrée, plat, dessert), payé à la réservation',
+  paiement: 'Menu réglé à l’avance sur la billetterie HelloAsso de PANGEA (https://www.helloasso.com/associations/pangea/evenements/le-diner-du-monde) ; boissons réglées sur place, par carte bancaire ou en espèces',
   site: 'https://pangea.website',            // ajoute un lien vers la carte du dîner (laisser '' pour le retirer)
   instagram: 'pangeaoff',
 };
